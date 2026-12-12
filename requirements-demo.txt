@@ -1,2 +1,3 @@
-# Optional local demo dependency. Keep the existing inference environment intact.
+# Install inference and demo dependencies together. See docs/environment.md.
+-r requirements.txt
 gradio

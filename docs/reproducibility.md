@@ -6,7 +6,7 @@ Run `python -m src.summary` and `python -m unittest discover -s tests -v` from t
 
 ## Original research notebooks
 
-The consolidated analysis and three supporting training notebooks retain the original research code. Outputs and execution counts have been cleared. The public copy excludes raw and processed article data, per-article predictions, reviewer records, private label keys, and model weights. Training and final-test flags that were enabled have been reset; inline package installation commands have been disabled. Notebook execution is not required for the demo.
+The consolidated analysis and three supporting training notebooks retain the original research code. Outputs and execution counts have been cleared. The public copy excludes raw and processed article data, per-article predictions, reviewer records, private label keys, and full model weights. The two small demo adapters are separate from the research archive and may be supplied only where redistribution is permitted. Training and final-test flags that were enabled have been reset; inline package installation commands have been disabled. Notebook execution is not required for the demo.
 
 To reproduce the full research locally, obtain authorized copies of the required original artifacts and make a **separate disposable working copy** of the original project with its `data/`, `models/`, and `results/` layout. Launch the Jupyter kernel with that working directory; use the notebook copies in that workspace. Install research dependencies in an isolated environment if needed. Do not run training notebooks against the only copy of your saved checkpoints.
 

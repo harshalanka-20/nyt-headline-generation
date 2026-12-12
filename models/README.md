@@ -1,3 +1,30 @@
-# Local model artifacts (not distributed)
+﻿# Trained PEGASUS LoRA Adapters
 
-For PEGASUS inference use the validation-selected `best_adapter` directory from the corresponding original experiment. v1 is abstract-only (selected epoch 1); v2 is topic/keywords/abstract conditioned (selected epoch 2). Each adapter requires `adapter_config.json` and `adapter_model.safetensors` plus the pretrained `google/pegasus-xsum` base. Keep trained weights, optimizer states and private checkpoints outside Git. Verify redistribution permissions before hosting adapters elsewhere.
+This repository includes two validation-selected LoRA adapters:
+
+| Model | Input | Selected checkpoint |
+|---|---|---|
+| PEGASUS v1 | Article abstract | Epoch 1 |
+| PEGASUS v2 | Abstract, topic and keywords | Epoch 2 |
+
+Both adapters use the pretrained google/pegasus-xsum base model.
+
+The base model and tokenizer are downloaded from Hugging Face
+automatically when not already cached.
+
+## Usage
+
+From the repository root:
+
+    python -m pip install -r requirements-demo.txt
+    python app.py
+
+No retraining or original NYT dataset is required for inference.
+
+The original dataset, full model checkpoints, optimizer states
+and private evaluation records are not included.
+
+GPU inference has been tested on an NVIDIA RTX 4060.
+Independent installation and CPU inference remain to be verified.
+
+Model artifacts are subject to their applicable licensing terms.

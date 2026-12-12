@@ -10,7 +10,7 @@ The task is to generate a headline from an article abstract, optionally using ex
 
 - Six-system benchmark on 19,280 chronologically held-out articles, with 17.36% relative ROUGE-L improvement for metadata-conditioned PEGASUS over the abstract-only version.
 - Parameter-efficient fine-tuning, temporal and topic analysis, paired bootstrap intervals and blinded human evaluation.
-- Local GPU-tested inference CLI and Gradio comparison application; trained adapters are not included.
+- Local GPU-tested inference CLI and Gradio comparison application; requires the two matching trained adapters (see model instructions below).
 
 ## Workflow
 
@@ -37,7 +37,7 @@ Source: [NYT News Dataset 2008–2021](https://www.kaggle.com/datasets/brendanmi
 | Validation | 2018 | 6,087 |
 | Test | 2019–2021 | 19,280 |
 
-Data and trained checkpoints are not bundled. See [data instructions](data/README.md) and [model instructions](models/README.md). Obtain data independently under applicable terms. Some development decisions followed exploratory test-period analysis; the test should not be described as entirely untouched.
+Raw data, full model checkpoints and private evaluation artifacts are not bundled. The demo requires the two small trained LoRA adapters; see the instructions below. See [data instructions](data/README.md) and [model instructions](models/README.md). Obtain data independently under applicable terms. Some development decisions followed exploratory test-period analysis; the test should not be described as entirely untouched.
 
 ## Reported experimental results
 
@@ -82,12 +82,14 @@ The adapter must match the selected input mode. The original PEGASUS base model 
 
 ## Local comparison demo
 
-With inference dependencies and Gradio installed in the active Python environment:
+With Python 3.11 recommended, install the inference and demo dependencies and launch:
 
 ```bash
 python -m pip install -r requirements-demo.txt
-python app.py --v1 "path/to/v1/best_adapter" --v2 "path/to/v2/best_adapter" --device auto
+python app.py
 ```
+
+The application looks for the two matching trained adapters in `models/pegasus-v1/` and `models/pegasus-v2/`. If the files are not distributed with your copy, obtain authorized copies as described in [model instructions](models/README.md). You can also override their locations with `python app.py --v1 "path/to/v1/best_adapter" --v2 "path/to/v2/best_adapter" --device auto`. CPU mode is supported by the implementation but has not been tested end to end; a compatible GPU is recommended. First launch may require a substantial base-model download.
 
 The application opens a local browser interface. It compares both original trained variants sequentially to limit simultaneous GPU memory use. Reported elapsed time includes model loading; it is not a pure generation-latency benchmark. No public sharing link is created. The application requires locally available adapters and may download the pretrained base model on first use. The comparison interface was successfully exercised with both trained adapters on a Windows RTX 4060 laptop using synthetic input. The comparison interface is an inference-only extension; the original evaluation is not recomputed by the demo.
 

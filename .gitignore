@@ -42,3 +42,14 @@ Thumbs.db
 
 !/results/checkpoint_audit_reported.csv
 !/results/checkpoint_audit_yearly_reported.csv
+
+# Approved PEGASUS LoRA adapters
+!/models/pegasus-v1/
+/models/pegasus-v1/*
+!/models/pegasus-v1/adapter_config.json
+!/models/pegasus-v1/adapter_model.safetensors
+
+!/models/pegasus-v2/
+/models/pegasus-v2/*
+!/models/pegasus-v2/adapter_config.json
+!/models/pegasus-v2/adapter_model.safetensors

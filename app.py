@@ -4,7 +4,7 @@ from pathlib import Path
 from threading import Lock
 from time import perf_counter
 
-from src.inference import build_prompt, generate
+from src.inference import build_prompt, default_adapter, generate
 
 SYNTHETIC_ABSTRACT = (
     "Researchers at a university have developed a new battery technology that "
@@ -56,16 +56,21 @@ def build_app(v1, v2, device="auto"):
     return demo
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--v1", required=True, type=Path)
-    parser.add_argument("--v2", required=True, type=Path)
+    parser.add_argument("--v1", type=Path, default=default_adapter("abstract"))
+    parser.add_argument("--v2", type=Path, default=default_adapter("metadata"))
     parser.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     for path in (args.v1, args.v2):
         for name in ("adapter_config.json", "adapter_model.safetensors"):
             if not (path / name).is_file():
-                parser.error(f"Missing {name} in {path}")
+                parser.error(f"Missing {name} in {path}. See models/README.md or specify --v1 and --v2.")
+    return args
+
+
+def main():
+    args = parse_args()
     build_app(args.v1.resolve(), args.v2.resolve(), args.device).launch(
         server_name="127.0.0.1", share=False, inbrowser=True
     )

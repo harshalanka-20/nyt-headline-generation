@@ -3,6 +3,14 @@ import argparse
 from pathlib import Path
 
 BASE_MODEL = "google/pegasus-xsum"
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+
+def default_adapter(mode):
+    names = {"abstract": "pegasus-v1", "metadata": "pegasus-v2"}
+    if mode not in names:
+        raise ValueError(f"Unknown mode: {mode}")
+    return PROJECT_ROOT / "models" / names[mode]
 
 
 def clean_field(value):
@@ -63,9 +71,7 @@ def main():
     if args.prompt_only:
         print(prompt)
         return
-    if not args.adapter:
-        parser.error("--adapter is required unless --prompt-only is used")
-    print(generate(prompt, args.adapter, args.device))
+    print(generate(prompt, args.adapter or default_adapter(args.mode), args.device))
 
 
 if __name__ == "__main__":
