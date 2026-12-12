@@ -1,0 +1,6 @@
+Challenge,Subset,Baseline,Experimental,Experiment,ROUGEL_Difference
+1 - Copying,2018 validation (200),0.1165836877156435,0.1235410687848667,Attention-guided UNK replacement,0.006957381069223209
+2 - Category,2018 validation (200),0.1443064640616101,0.1430936429171393,Abstract + topic vs abstract only,-0.0012128211444707993
+3 - Keywords,2018 validation (200),0.1443064640616101,0.1966745217260865,Abstract + keywords vs abstract only,0.052368057664476386
+4 - Historical Context,2018 validation (200),0.2015875950273869,0.1819854862987023,Inference-time Hybrid RAG,-0.01960210872868462
+5 - Grounded Reranking,2018 held-out validation (100),0.1907329546866062,0.1925434941394259,Frozen Lexical Strong reranker,0.0018105394528196983

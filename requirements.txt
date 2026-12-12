@@ -1,0 +1,7 @@
+# Portable inference dependency list; see docs/environment.md for observed versions.
+torch
+transformers
+peft
+accelerate
+sentencepiece
+safetensors

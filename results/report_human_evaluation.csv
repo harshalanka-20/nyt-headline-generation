@@ -1,0 +1,4 @@
+model,factual_support_mean_1_to_5,event_coverage_mean_1_to_5,fluency_mean_1_to_5,unsupported_fact_flag_pct,articles,ratings
+Metadata T5,3.306,3.0,4.372,43.33,90,180
+PEGASUS v1,3.383,2.878,4.917,43.33,90,180
+PEGASUS v2,3.833,3.311,4.95,34.44,90,180

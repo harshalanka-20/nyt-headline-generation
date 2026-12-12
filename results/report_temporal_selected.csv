@@ -1,0 +1,10 @@
+model,year,metric,value,scope
+PEGASUS v2,2019,ROUGE-L,0.25203,annual
+PEGASUS v2,2020,ROUGE-L,0.232764,annual
+PEGASUS v2,2021,ROUGE-L,0.216131,annual
+Metadata T5,2021,ROUGE-L,0.226565,annual
+PEGASUS v2,2021,ROUGE-L,0.209681,standardized to 2019 topics
+PEGASUS v1,2021,ROUGE-L,0.177683,standardized to 2019 topics
+Metadata T5,2021,ROUGE-L,0.177108,standardized to 2019 topics
+PEGASUS v1,2021,BERTScore F1,0.871523,annual
+PEGASUS v2,2021,BERTScore F1,0.866469,annual

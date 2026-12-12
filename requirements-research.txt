@@ -1,0 +1,17 @@
+# Research dependencies; unpinned for portability. See docs/environment.md.
+-r requirements.txt
+numpy
+pandas
+matplotlib
+seaborn
+scikit-learn
+datasets
+evaluate
+rouge-score
+bert-score
+scipy
+jupyter
+ipython
+tqdm
+rank-bm25
+sentence-transformers
